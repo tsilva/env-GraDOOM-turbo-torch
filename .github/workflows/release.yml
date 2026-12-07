@@ -165,7 +165,7 @@ jobs:
           find dist -type f -exec cp {} release-assets/ \;
 
       - name: Create GitHub release
-        uses: tsilva/.github/.github/actions/publish-github-package-release@59d5769b469fa2b1cdcd463e7484c0215f959dc6
+        uses: tsilva/.github/.github/actions/publish-github-package-release@68c58730521d6e816c62926c3c0d77616f60cb70
         with:
           tag: ${{ github.ref_name }}
           asset-directory: release-assets
