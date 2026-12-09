@@ -55,7 +55,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.11.13"
 
@@ -157,15 +157,17 @@ jobs:
           name: release-v${{ needs.build.outputs.version }}
           path: dist
 
-      - name: Create GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Stage release assets
+        shell: bash
         run: |
           set -euo pipefail
           mkdir -p release-assets
           find dist -type f -exec cp {} release-assets/ \;
-          gh release create "${GITHUB_REF_NAME}" release-assets/* \
-            --repo "${GITHUB_REPOSITORY}" \
-            --verify-tag \
-            --notes-file "$RUNNER_TEMP/release-notes.md" \
-            --title "${GITHUB_REF_NAME}"
+
+      - name: Create GitHub release
+        uses: tsilva/.github/.github/actions/publish-github-package-release@59d5769b469fa2b1cdcd463e7484c0215f959dc6
+        with:
+          tag: ${{ github.ref_name }}
+          asset-directory: release-assets
+          notes-file: ${{ runner.temp }}/release-notes.md
+          require-existing-tag: 'true'
