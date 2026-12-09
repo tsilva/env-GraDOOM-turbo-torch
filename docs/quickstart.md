@@ -81,7 +81,7 @@ uv run python tools/evaluate_vizdoom_checkpoint.py \
 ## CI security gates
 
 The locked development graph requires patched GitPython and urllib3 versions
-while retaining the seven-day package release window. GitHub Actions scans
+while retaining the 24-hour package release window. GitHub Actions scans
 changed commits with the pinned Infisical CLI; rewritten pushes and new branches
 scan all history reachable from the new head. Missing pull-request revisions,
 scanner errors, and findings fail the check. Reports publish locations without
