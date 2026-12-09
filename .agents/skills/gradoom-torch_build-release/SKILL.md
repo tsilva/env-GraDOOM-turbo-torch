@@ -6,7 +6,7 @@ description: Automatically version, build, audit, publish, monitor, and verify a
 # Build Release
 
 Read and apply the shared `$private-skills_release-workflow` skill at
-`/Users/tsilva/.codex/skills/private-skills/private-skills_release-workflow/SKILL.md` before execution.
+`/Users/tsilva/.agents/skills/private-skills_release-workflow/SKILL.md` before execution.
 It owns common preflight, publication safeguards, `$private-skills_push` integration,
 workflow monitoring, verification, and reporting. The rules below are this
 project's adapter; they retain its invocation default and required gates.
@@ -57,7 +57,7 @@ and tests, exact wheel/sdist contents, and isolated wheel import. Monitor the
 exact SHA, download `release-v<version>`, and audit the existing artifacts:
 
 ```bash
-python3 .codex/skills/gradoom-torch_build-release/scripts/release_build.py audit \
+python3 .agents/skills/gradoom-torch_build-release/scripts/release_build.py audit \
   --version <version> --dist-dir <download-directory>/primary
 ```
 
