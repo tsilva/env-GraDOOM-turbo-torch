@@ -122,9 +122,10 @@ configured upstream and preserve existing work. Update every matching exact
 pin in `pyproject.toml`, including platform-specific project dependencies and
 the `train-runtime` dependency group. Use the just-verified release version;
 if GradLab already consumes a newer verified publication, do not downgrade it.
-Regenerate `uv.lock` with `uv lock --upgrade-package env-gradoom-turbo-torch`,
-preserving unrelated pins, supply-chain constraints, and existing per-package
-release-age exceptions. Review the dependency diff, validate lock consistency,
+Once the new release is at least 24 hours old (GradLab's release-age window
+has no per-package exceptions), regenerate `uv.lock` with
+`uv lock --upgrade-package env-gradoom-turbo-torch`,
+preserving unrelated pins and supply-chain constraints. Review the dependency diff, validate lock consistency,
 and run GradLab's relevant provider compatibility checks.
 
 Report the GradLab version/pin and lockfile update separately from release
