@@ -19,12 +19,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: tsilva/.github/.github/actions/setup-python-uv@aa93a1f3e7d45cc53bdbe13d0c818c5f379c0306
+      - uses: tsilva/.github/.github/actions/setup-python-uv@2317c4214dd7b572d669dd4bcdf747e919f5001d
         with:
           python-version: "${{ matrix.python-version }}"
           working-directory: "${{ github.workspace }}"
           uv-version: "0.11.13"
-      - uses: tsilva/.github/.github/actions/python-uv-checks@59d5769b469fa2b1cdcd463e7484c0215f959dc6
+      - uses: tsilva/.github/.github/actions/python-uv-checks@2317c4214dd7b572d669dd4bcdf747e919f5001d
         with:
           locked-mode: 'true'
       - run: uv build --config-file uv.toml
