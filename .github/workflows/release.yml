@@ -49,7 +49,7 @@ jobs:
             git merge-base --is-ancestor "$REQUESTED" origin/main
           fi
 
-      - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
+      - uses: tsilva/.github/.github/actions/setup-python-uv@76f0f5a41cc6ecb8dc37e4764c9b92b722a55502
         with:
           python-version: "${{ env.PYTHON_VERSION }}"
           uv-version: "0.11.13"
@@ -161,7 +161,7 @@ jobs:
           find dist -type f -exec cp {} release-assets/ \;
 
       - name: Create GitHub release
-        uses: tsilva/.github/.github/actions/publish-github-package-release@59d5769b469fa2b1cdcd463e7484c0215f959dc6
+        uses: tsilva/.github/.github/actions/publish-github-package-release@76f0f5a41cc6ecb8dc37e4764c9b92b722a55502
         with:
           tag: ${{ github.ref_name }}
           asset-directory: release-assets
