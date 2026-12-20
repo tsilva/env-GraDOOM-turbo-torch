@@ -49,15 +49,11 @@ jobs:
             git merge-base --is-ancestor "$REQUESTED" origin/main
           fi
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
         with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-        with:
-          version: "0.11.13"
+          python-version: "${{ env.PYTHON_VERSION }}"
+          uv-version: "0.11.13"
+          enable-cache: "auto"
 
       - name: Check lock consistency
         run: uv lock --check --config-file uv.toml
