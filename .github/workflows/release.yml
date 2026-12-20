@@ -37,17 +37,10 @@ jobs:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.ref }}
 
       - name: Verify source identity
-        env:
-          REQUESTED: ${{ inputs.ref || github.sha }}
-          EVENT: ${{ github.event_name }}
-          DISPATCH_REF: ${{ github.ref }}
-        run: |
-          test "$(git rev-parse HEAD)" = "$REQUESTED"
-          if [ "$EVENT" = workflow_dispatch ]; then
-            test "$DISPATCH_REF" = refs/heads/main
-            [[ "$REQUESTED" =~ ^[0-9a-f]{40}$ ]]
-            git merge-base --is-ancestor "$REQUESTED" origin/main
-          fi
+        uses: tsilva/.github/.github/actions/verify-release-source@1f27475d95fb1bf53c55d919f1b9bac5219ae753
+        with:
+          dispatch-branch: main
+          dispatch-sha: ${{ inputs.ref }}
 
       - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
         with:
