@@ -30,7 +30,7 @@ jobs:
           python-version: "${{ matrix.python-version }}"
           working-directory: "${{ github.workspace }}"
           uv-version: "0.11.13"
-      - uses: tsilva/.github/.github/actions/python-uv-checks@59d5769b469fa2b1cdcd463e7484c0215f959dc6
+      - uses: tsilva/.github/.github/actions/python-uv-checks@c73183789a39ae9cb2543ae5c3059c8cbe64121a
         with:
           locked-mode: 'true'
       - run: uv build --config-file uv.toml
