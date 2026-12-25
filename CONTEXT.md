@@ -32,9 +32,12 @@ _Avoid_: Training seeds, adapted policies
 The exact IWAD and PWAD hashes, map, skill, scenario configuration, action mode, and observation preprocessing used unchanged in both providers for a parity comparison.
 _Avoid_: WAD family, scenario name
 
-**Training benchmark**:
+**Primary training benchmark**:
 A five-seed reproducible cold-start training evaluation measuring reusable time to a mean `player_killcount` of 30 over 100 predeclared held-out GraDOOM episodes on the certified Freedoom2 deathmatch profile. Every outcome is reported without replacement, success requires at least four seeds to reach the threshold, and the summary is median time-to-threshold.
 _Avoid_: Parity certification
+
+**Development benchmark**:
+A diagnostic run of the same training benchmark with an optionally smaller predeclared seed set or shorter failure budget. Preserve the same evaluation, timing and evidence rules. Do not use it for public performance claims.
 
 **GPU-resident training path**:
 Simulation, transitions, rollout state, inference, losses, optimizer state, and parameter updates that remain on the GPU; CPU control, logging, bootstrap compilation, and checkpoint I/O are outside the per-step data path.

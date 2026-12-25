@@ -163,7 +163,7 @@ It originally scored only 3.59 with env-GraDOOM-turbo-torch's approximate policy
 the fast native renderer now recovers 28.09 mean kills, median 26, and maximum
 62 without changing gameplay mechanics. This is substantial useful one-way
 transfer, but it is only 80.0% of the ViZDoom source mean and remains below the
-90% release gate.
+[historical 90% transfer target](deathmatch-parity.md#historical-release-gates).
 
 The localized observation defect is quantified. At identical static
 poses, the raw native RGB renderer averages 0.999998 correlation with ViZDoom,

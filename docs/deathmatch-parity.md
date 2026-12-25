@@ -1,5 +1,18 @@
 # Deathmatch parity and certification
 
+## Current criteria
+
+Follow the [parity specification](../SPECS.md#parity-certification) for each exact
+asset profile. For every frozen policy, compare mean `player_killcount` on 256
+shared episode seeds. The absolute gap may be at most the larger of two kills
+or 10% of the ViZDoom Turbo mean. Report the 95% bootstrap interval as a
+diagnostic. The first certificate requires the pinned Freedoom2 profile.
+
+The [training benchmark](../SPECS.md#training-performance) measures cold-start
+learning separately. The following renderer checks, Doom II experiments and
+earlier release criteria document development history. They cannot certify
+parity or establish a primary training result.
+
 ## Reference identity
 
 - Scenario WAD SHA-256: `1d06c2113f2c1546062635ad599f49cd852287a08b7b07b26d30b8f4c362a42d`
@@ -25,8 +38,8 @@ Tick/action timing, movement, collision, weapon selection and state, ammo, hitsc
 
 ## Policy observation reference
 
-The release gate applies to the frame consumed by the policy, not only to the
-raw renderer. The pinned env-ViZDoom-turbo transform masks the bottom 32 rows in
+Check the frame consumed by the policy alongside the raw renderer.
+The pinned env-ViZDoom-turbo transform masks the bottom 32 rows in
 the 320x240 RGB frame, performs rational RGB area pooling to 84x84, rounds each
 RGB channel, then computes grayscale with integer coefficients 77/150/29.
 
@@ -48,7 +61,7 @@ where the first permitted stochastic ACS monster spawn occurs.
 
 Spawn selection, random damage, monster decisions, and equivalent tie-breaking may use different random streams only when distribution tests and zero-shot policy transfer pass.
 
-## Current unmodified-mechanics evidence
+## Historical unmodified-mechanics evidence
 
 The 2026-08-13 parity milestone uses frame skip 2, Doom skill 1, and
 `wall_contact_damage_scale=1.0` throughout. It is evidence of substantial
@@ -68,7 +81,7 @@ progress, not release certification:
 - The converted reference policy scores 35.11 mean kills over 100 ViZDoom
   episodes and 28.09 over 100 env-GraDOOM-turbo-torch episodes with the fast native renderer.
   This is useful one-way zero-shot transfer, but env-GraDOOM-turbo-torch retains only 80.0% of
-  the source mean and therefore does not yet satisfy the release gate.
+  the source mean and therefore fell short of the historical transfer target.
 - A env-GraDOOM-turbo-torch-adapted checkpoint scores 20.96 in env-GraDOOM-turbo-torch and 34.95 zero-shot in
   ViZDoom over 100 episodes. Both directions retain useful behavior, but their
   performance is not yet similar enough to claim parity.
@@ -105,7 +118,7 @@ The untouched converted reference policy now scores 25.23 mean kills over 100
 fixed-seed env-GraDOOM-turbo-torch episodes, up from 23.36 immediately before these fixes. The
 same policy scores 35.11 in ViZDoom, so env-GraDOOM-turbo-torch retains 71.9% of the source
 mean. This confirms that the fixes improve real policy transfer, but it remains
-below both the 30-kill training target and the 90% release gate and is not
+below both the 30-kill training target and the historical 90% transfer target and is not
 certification. The combined corrections sustain 22,639 median environment
 transitions per second at 2,048 environments on the reference RTX 4090
 benchmark, within 1.7% of the effects-disabled implementation.
@@ -236,8 +249,7 @@ GradLab/ViZDoom checkpoint at step 463,970,304 scores **25.80 mean kills over
 100 corrected env-GraDOOM-turbo-torch episodes** (median 18.5, standard deviation 18.35), up
 from 23.20 before the blocked-chase correction. Its SHA-256 is
 `ecf8927d13c4ebc72f9f16e130c8e500578dfdf349f819c24c1875f29c6a72dd`.
-The remaining reverse-transfer and five-seed release gates are therefore not
-claimed complete.
+These data did not establish the earlier reverse-transfer and five-seed criteria.
 
 Scaling the same 4M-sample recipe to 4,096 environments did not improve the
 end-to-end objective. The environment-only median rose from 22,991 to 24,228
@@ -450,7 +462,10 @@ evidence is retained in:
 - `/home/tsilva/gradoom-runs/20260814-accepted-policy-fused-two-sprite-layers-effect-decal-ablation-u300-n32-seed10000.json`
 - `/home/tsilva/gradoom-runs/20260814-accepted-policy-fused-two-sprite-layers-decal-ablation-u300-n32-seed10000.json`
 
-## Release gates
+## Historical release gates
+
+These historical criteria explain the comparisons above. Use the
+[current criteria](#current-criteria) for new assessments.
 
 1. Differential micro-scenarios pass for all deterministic mechanics.
 2. Stochastic outcome distributions stay within declared bounds.

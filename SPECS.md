@@ -7,11 +7,11 @@
 ### Training performance
 
 - The primary training benchmark must measure reusable wall-clock time to reach a mean `player_killcount` of at least 30 over 100 predeclared held-out GraDOOM episodes on the parity-certified Freedoom2 deathmatch profile.
-- The repository must provide a lightweight development benchmark that uses the same training path, timing boundaries, held-out evaluation, and evidence format as the primary benchmark but may use fewer predeclared seeds and a shorter failure budget; its results must be labeled non-authoritative and cannot support public performance claims.
-- Each training benchmark must use five predeclared cold-start seeds with freshly initialized policy and optimizer state, report every outcome without replacement, and require at least four seeds to reach the quality threshold.
+- Use five predeclared cold-start seeds for the primary benchmark. The primary benchmark succeeds only if at least four reach the threshold. In that case, report median time to threshold.
+- Provide a lightweight development benchmark with the same training path, timing boundaries, held-out evaluation and evidence format. It may use fewer predeclared seeds and a shorter failure budget. Label results non-authoritative. They cannot establish primary benchmark success or support public performance claims.
+- For both benchmarks, initialize each seed with fresh policy and optimizer state. Report every per-seed time and failure without replacing any outcome.
 - Reusable-run timing must include every recurring action performed by the documented training command, including initialization, per-process or uncached compilation, warm-up, checkpoint evaluation, and checkpoint writing, and must stop at the first passing checkpoint or the predeclared failure budget.
 - Only run-independent bootstrap artifacts that persist and are reused unchanged across repeated runs may be excluded from reusable-run timing; their contents, hashes, creation costs, and reuse conditions must be disclosed.
-- The benchmark summary must be median time-to-threshold when at least four seeds succeed, while retaining every per-seed time and failure.
 - Fixed-time final policy quality and simulated tics or transitions per second must be reported as diagnostic performance measures.
 - Simulation, observations, actions, rewards, resets, rollout state, policy inference, losses, optimizer state, and parameter updates must remain GPU-resident during steady-state training.
 - CPU work may launch and schedule GPU operations, load configuration, log summaries, create bootstrap artifacts, and write checkpoints, but transitions must not pass through CPU memory during steady-state training.

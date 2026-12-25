@@ -67,12 +67,12 @@ uv run python tools/evaluate_vizdoom_checkpoint.py \
 ## Notes
 
 - `env-GraDOOM-turbo-torch` is under active construction and is not yet parity-certified. No current release supports a public quality- or speed-leadership claim.
-- Certification ranks results in this order: zero-shot transfer eligibility, systematic `player_kills`, reusable-run wall-clock time among practically equivalent policies, then raw simulated Doom tics.
-- Certified results start from freshly initialized policy and optimizer state. Pretrained, adapted, fine-tuned, and warm-start runs are reported separately.
-- Final certification uses five predeclared cold-start seeds, reports every outcome without replacement, and requires at least four unchanged stochastic policies to transfer equivalently to `env-ViZDoom-turbo`.
+- [Parity certification](../SPECS.md#parity-certification) compares each frozen policy in both providers on the same 256 episode seeds. The first certificate requires the pinned Freedoom2 deathmatch profile.
+- The [primary training benchmark](../SPECS.md#training-performance) measures time to a mean of at least 30 `player_killcount` over 100 held-out GraDOOM episodes. At least four of five predeclared cold starts must succeed. Report all outcomes. Keep warm starts and transfer experiments separate.
+- For faster iteration the development benchmark permits fewer seeds or a shorter budget. Keep the same evaluation and timing rules. Report each result as diagnostic.
 - The first certification candidate is single-player `deathmatch-p1-v1`: 17 actions, frame skip 2, and 84×84 grayscale CHW observations with four-frame stacking.
 - `render()` and `render_lane()` expose the unprocessed 320×240 RGB24 comparison view with the full Doom HUD; observation preprocessing remains separate from this diagnostic render path.
-- The initial certification hardware target is one NVIDIA RTX 4090 integrated with GradLab.
+- The initial training benchmark hardware target is one NVIDIA RTX 4090 integrated with GradLab.
 - Pass asset paths directly or set `GRADOOM_IWAD` and `GRADOOM_DEATHMATCH_WAD`. WADs and other game data are not distributed with this repository.
 - Torch tensors are the only reset/step transition transport, including reset selectors and read-only state indices. Only diagnostic RGB arrays cross into NumPy.
 - Operator-run benchmarks require a controlled quiet window and matched reference evidence; see [deathmatch parity](../docs/deathmatch-parity.md).
